@@ -1,0 +1,191 @@
+
+/* 1. WARNA & TEMA */
+:root {
+  --bg: #F4F6F2;          
+  --surface: #FFFFFF;     
+  --ink: #1B261D;         
+  --muted: #66746A;       
+  --accent: #4F6F52;     
+  --accent-ink: #FFFFFF;
+  --line: #DCE2D6;       
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Mode gelap mengikuti pengaturan perangkat */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101612;
+    --surface: #18211A;
+    --ink: #EEF3EC;
+    --muted: #9DAA9F;
+    --accent: #A7C4A0;
+    --accent-ink: #101612;
+    --line: #2A362D;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #101612;
+  --surface: #18211A;
+  --ink: #EEF3EC;
+  --muted: #9DAA9F;
+  --accent: #A7C4A0;
+  --accent-ink: #101612;
+  --line: #2A362D;
+}
+
+/* 2. DASAR */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Garis fokus untuk pengguna keyboard */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 3. NAVIGASI */
+header.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.nav a.link {
+  padding: 0.4rem 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+
+.nav a.link.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 4. KOMPONEN */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  transition: transform 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-ghost {
+  color: var(--accent);
+}
+
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.9rem;
+  background: transparent;
+  color: var(--ink);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.tag {
+  font-size: 0.78rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.1rem 0.5rem;
+  color: var(--muted);
+}
+
+/* 5. HERO */
+.hero-name {
+  font-size: clamp(2.6rem, 9vw, 6rem);
+  font-weight: 800;
+}
+
+/* 6. KEMAMPUAN (SKILLS) */
+.bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.bar > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 1.1s ease;
+}
+
+/* 7. FORMULIR & FOOTER */
+.field {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+
+/* 8. AKSESIBILITAS */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bar > i,
+  .btn {
+    transition: none;
+  }
+}

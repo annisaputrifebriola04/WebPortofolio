@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Website portofolio Annisa Putri Febriola: tentang saya, kemampuan, dan daftar proyek.">
+  <title>Portofolio Annisa Putri Febriola</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+    rel="stylesheet">
+
+  <!-- Framework: Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <!-- CSS sendiri -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ==================== NAVIGASI ==================== -->
+  <header class="nav">
+    <nav class="max-w-6xl mx-auto px-5 h-[72px] flex items-center justify-between" aria-label="Navigasi utama">
+      <a href="#home" class="text-xl font-extrabold">Annisa Putri Febriola</a>
+
+      <!-- Menu desktop -->
+      <ul id="menu" class="hidden md:flex gap-7 font-semibold">
+        <li><a class="link" href="#home">Beranda</a></li>
+        <li><a class="link" href="#about">Tentang Saya</a></li>
+        <li><a class="link" href="#skills">Kemampuan</a></li>
+        <li><a class="link" href="#projects">Proyek</a></li>
+        <li><a class="link" href="#contact">Kontak</a></li>
+      </ul>
+
+      <!-- Tombol menu mobile -->
+      <button id="burger" class="md:hidden chip" aria-expanded="false" aria-controls="mobileMenu">
+        Menu
+      </button>
+    </nav>
+
+    <!-- Menu mobile -->
+    <ul id="mobileMenu" class="hidden md:hidden px-5 pb-4 flex-col gap-3 font-semibold"
+      style="border-top: 1px solid var(--line)">
+      <li class="pt-3"><a href="#home">Beranda</a></li>
+      <li><a href="#about">Tentang Saya</a></li>
+      <li><a href="#skills">Kemampuan</a></li>
+      <li><a href="#projects">Proyek</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </header>
+
+  <main class="pt-[72px]">
+
+    <noscript>
+      <p class="max-w-6xl mx-auto px-5 py-4">
+        Aktifkan JavaScript untuk melihat daftar kemampuan dan proyek.
+      </p>
+    </noscript>
+
+    <!-- ==================== HOME ==================== -->
+    <section id="home" class="max-w-6xl mx-auto px-5 py-16 md:py-24 grid md:grid-cols-[1.4fr_1fr] gap-12 items-center">
+      <div>
+        <p class="muted mb-4">Halo, saya mahasiswa Sistem Informasi</p>
+        <h1 class="hero-name">
+          Annisa Putri Febriola,<br>web developer pemula.
+        </h1>
+        <p class="muted mt-6 max-w-xl text-lg">
+          Saya membuat website yang rapi, cepat, dan nyaman dipakai di ponsel maupun komputer.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" class="btn btn-primary">Lihat proyek</a>
+          <a href="#contact" class="btn btn-ghost">Hubungi saya</a>
+        </div>
+      </div>
+
+      <div class="justify-self-center">
+        <!-- Foto profil: file ada di folder img/ -->
+        <img src="img/profil.folio.jpeg"
+          alt="Foto profil Annisa Putri Febriola"
+          width="320" height="400"
+          class="w-64 md:w-80 aspect-[4/5] object-cover rounded-[28px]"
+          style="border: 1px solid var(--line)">
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about" class="max-w-6xl mx-auto px-5 py-16">
+      <h2 class="text-4xl font-extrabold mb-8">Tentang saya</h2>
+
+      <div class="grid md:grid-cols-2 gap-10">
+        <div class="space-y-4 text-lg">
+          <p>
+            Saya Annisa Putri Febriola, mahasiswa semester 5 yang sedang mendalami pengembangan web.
+            Saya suka mengubah ide sederhana menjadi halaman yang bisa dipakai orang lain.
+          </p>
+          <p class="muted">
+            Di luar kuliah, saya belajar lewat tutorial, membaca dokumentasi,
+            dan mengerjakan proyek kecil bersama teman.
+          </p>
+        </div>
+
+        <dl class="card p-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
+          <dt class="muted">Nama</dt>
+          <dd>Annisa Putri Febriola</dd>
+          <dt class="muted">Kampus</dt>
+          <dd>Universitas Pamulang Serang</dd>
+          <dt class="muted">Jurusan</dt>
+          <dd>Sistem Informasi</dd>
+          <dt class="muted">Domisili</dt>
+          <dd>Serang, Banten</dd>
+          <dt class="muted">Email</dt>
+          <dd class="break-all">annisafebriola19@gmail.com</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS ==================== -->
+    <section id="skills" class="max-w-6xl mx-auto px-5 py-16">
+      <h2 class="text-4xl font-extrabold mb-8">Kemampuan</h2>
+      <!-- Diisi otomatis oleh script.js -->
+      <div id="skillList" class="grid sm:grid-cols-2 gap-x-12 gap-y-6"></div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section id="projects" class="max-w-6xl mx-auto px-5 py-16">
+      <h2 class="text-4xl font-extrabold mb-6">Proyek</h2>
+      <!-- Tombol filter dan kartu proyek diisi otomatis oleh script.js -->
+      <div id="filters" class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter proyek"></div>
+      <div id="projectGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="max-w-6xl mx-auto px-5 py-16">
+      <h2 class="text-4xl font-extrabold mb-8">Kontak</h2>
+
+      <div class="grid md:grid-cols-2 gap-10">
+        <p class="text-lg muted max-w-md">
+          Punya pertanyaan atau ingin bekerja sama? Isi formulir ini,
+          pesan akan dibuka di aplikasi email Anda.
+        </p>
+
+        <form id="contactForm" class="card p-6 space-y-4" novalidate>
+          <div>
+            <label for="nama" class="block font-semibold mb-1">Nama</label>
+            <input id="nama" class="field w-full rounded-lg p-3">
+          </div>
+
+          <div>
+            <label for="email" class="block font-semibold mb-1">Email</label>
+            <input id="email" type="email" class="field w-full rounded-lg p-3">
+          </div>
+
+          <div>
+            <label for="pesan" class="block font-semibold mb-1">Pesan</label>
+            <textarea id="pesan" rows="4" class="field w-full rounded-lg p-3"></textarea>
+          </div>
+
+          <p id="formMsg" class="text-sm" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary">Kirim pesan</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row gap-3 justify-between muted">
+      <p>
+        © <span id="year"></span> Annisa Putri Febriola.
+        Dibuat dengan HTML, CSS, JavaScript, dan Tailwind CSS.
+      </p>
+      <p>
+        <!-- GANTI dengan akun Anda, misalnya https://github.com/usernameanda -->
+        <a class="underline" href="https://github.com/annisaputrifebriola04" target="_blank" rel="noopener">GitHub</a>
+        ·
+        <a class="underline" href="https://www.linkedin.com/in/annisa-putri-febriola" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
